@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fermetures Montluçon — Zali Fermetures | Volets, Fenêtres, Portes de Garage Allier</title>
+  <meta name="description" content="Zali Fermetures — Artisan poseur à Montluçon. Volets roulants motorisés, fenêtres aluminium, portes de garage, portes d'entrée. Devis gratuit 06 14 53 36 13">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Epilogue:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg:       #0B0E13;
+      --panel:    #0F1318;
+      --card:     #121620;
+      --accent:   #1E8FAD;
+      --accent-hi:#2DB5D2;
+      --accent-lo:rgba(30,143,173,0.12);
+      --steel:    #8A9298;
+      --text:     #EEE9E2;
+      --muted:    #5A6472;
+      --border:   rgba(138,146,152,0.1);
+      --ease:     cubic-bezier(0.23,1,0.32,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Epilogue', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      cursor: none;
+    }
+    @media (hover: none) { body { cursor: auto; } }
+
+    /* ── CUSTOM CURSOR ─────────────────────────── */
+    #csr {
+      position: fixed; z-index: 9999;
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%,-50%);
+      transition: width 300ms var(--ease), height 300ms var(--ease), background 300ms, border-radius 300ms;
+    }
+    #csr2 {
+      position: fixed; z-index: 9998;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(30,143,173,0.45);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%,-50%);
+      transition: width 350ms var(--ease), height 350ms var(--ease), border-color 350ms;
+    }
+    body:has(a:hover) #csr,
+    body:has(button:hover) #csr { width: 6px; height: 6px; background: #fff; }
+    body:has(a:hover) #csr2,
+    body:has(button:hover) #csr2 { width: 52px; height: 52px; border-color: rgba(30,143,173,0.7); }
+    body:has(.card3d:hover) #csr  { width: 14px; height: 14px; background: var(--accent-hi); }
+    body:has(.card3d:hover) #csr2 { width: 64px; height: 64px; border-color: var(--accent); }
+
+    /* ── SCROLL PROGRESS ───────────────────────── */
+    #spbar {
+      position: fixed; top: 0; left: 0; z-index: 1000;
+      height: 2px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-hi), #74D8EE);
+      box-shadow: 0 0 12px rgba(30,143,173,0.8);
+      pointer-events: none;
+      transition: width 60ms linear;
+    }
+
+    /* ── NAV ────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      background: rgba(11,14,19,0.88);
+      backdrop-filter: blur(28px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-in {
+      max-width: 1380px; margin: 0 auto; padding: 0 32px;
+      height: 66px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 14px; }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--accent-lo); border: 1px solid rgba(30,143,173,0.25);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .logo-icon svg { width: 18px; height: 18px; color: var(--accent-hi); }
+    .logo-name {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text);
+    }
+    .logo-sub { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 1px; }
+    .nav-tel {
+      display: none;
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 700; font-size: 20px; letter-spacing: 0.03em;
+      color: var(--text); text-decoration: none;
+      transition: color 150ms;
+    }
+    .nav-tel:hover { color: var(--accent-hi); }
+    @media (min-width: 768px) { .nav-tel { display: block; } }
+
+    /* ── BUTTONS ────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: none; cursor: none; text-decoration: none;
+      white-space: nowrap; border-radius: 6px; font-weight: 600;
+      position: relative; overflow: hidden;
+      transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), background 150ms;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .btn::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 55%);
+      opacity: 0; transition: opacity 240ms var(--ease);
+    }
+    .btn:hover::after { opacity: 1; }
+
+    .btn-accent {
+      background: var(--accent); color: #fff; padding: 12px 24px;
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 700; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase;
+      box-shadow: 0 4px 24px rgba(30,143,173,0.38), inset 0 1px 0 rgba(255,255,255,0.13);
+    }
+    .btn-accent:hover { background: var(--accent-hi); box-shadow: 0 6px 36px rgba(30,143,173,0.6); transform: translateY(-2px); }
+    .btn-accent.xl { padding: 17px 36px; font-size: 18px; }
+
+    .btn-ghost {
+      background: transparent; color: var(--text); padding: 12px 22px; font-size: 14px;
+      border: 1px solid rgba(238,233,226,0.15);
+    }
+    .btn-ghost:hover { background: rgba(238,233,226,0.06); border-color: rgba(238,233,226,0.28); transform: translateY(-2px); }
+    .btn-ghost.xl { padding: 17px 28px; font-size: 16px; }
+
+    /* ── HERO ───────────────────────────────────── */
+    .hero {
+      min-height: 100svh; padding-top: 66px;
+      position: relative; overflow: hidden;
+      display: grid; align-items: center;
+    }
+    @media (min-width: 1080px) { .hero { grid-template-columns: 1fr 460px; } }
+
+    #grain {
+      position: absolute; inset: 0; z-index: 1;
+      pointer-events: none; width: 100%; height: 100%;
+      opacity: 0.048;
+    }
+
+    /* Cold steel atmosphere — blueprint feeling */
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        /* Steel blue bloom — top-left corner */
+        radial-gradient(ellipse 75% 80% at -5% 10%, rgba(30,143,173,0.20) 0%, rgba(20,100,130,0.07) 40%, transparent 62%),
+        /* Precision accent — right, behind window scene */
+        radial-gradient(ellipse 60% 90% at 108% 52%, rgba(30,143,173,0.16) 0%, rgba(15,80,110,0.06) 45%, transparent 65%),
+        /* Bottom floor — cool reflection */
+        radial-gradient(ellipse 100% 40% at 50% 110%, rgba(30,143,173,0.10) 0%, transparent 60%),
+        /* Atmospheric top — very dark blue */
+        radial-gradient(ellipse 80% 40% at 50% -8%, rgba(10,18,28,0.96) 0%, transparent 70%),
+        /* Base — cold anthracite, slightly blue-shifted */
+        linear-gradient(160deg, #0D1119 0%, #0B0E13 40%, #0C1016 70%, #0B0D11 100%);
+    }
+
+    /* Blueprint grid — technical precision */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(30,143,173,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,143,173,0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 100% 90% at 60% 50%, black, transparent 75%);
+    }
+
+    /* Shimmer strip — cold light at base */
+    .hero-cold-strip {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 160px; z-index: 0; pointer-events: none;
+      background: linear-gradient(to top,
+        rgba(30,143,173,0.08) 0%,
+        rgba(30,143,173,0.03) 40%,
+        transparent 100%);
+    }
+
+    /* Oversized BG text */
+    .hero-bgtext {
+      position: absolute; z-index: 0; pointer-events: none;
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900; font-size: clamp(9rem, 20vw, 20rem);
+      line-height: 1; text-transform: uppercase; letter-spacing: -0.02em;
+      color: rgba(30,143,173,0.025); white-space: nowrap;
+      top: 50%; transform: translateY(-50%);
+      right: -4%;
+      user-select: none;
+    }
+
+    /* Scan line */
+    .scan {
+      position: absolute; left: 0; right: 0; top: 0;
+      height: 1px; z-index: 3; pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(30,143,173,0.7) 30%, rgba(120,220,240,0.6) 50%, rgba(30,143,173,0.7) 70%, transparent 100%);
+      box-shadow: 0 0 22px rgba(30,143,173,0.45);
+      animation: scanDn 3.4s var(--ease) 0.3s forwards;
+    }
+    @keyframes scanDn { 0% { top:0; opacity:1; } 90% { opacity:0.6; } 100% { top:100%; opacity:0; } }
+
+    /* Hero left */
+    .hero-left { padding: 72px 32px 52px; position: relative; z-index: 2; }
+    @media (min-width: 1080px) { .hero-left { padding: 0 0 0 80px; } }
+
+    /* Eyebrow */
+    .eyebrow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+    .badge {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 3px;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .badge-a { background: rgba(30,143,173,0.12); border: 1px solid rgba(30,143,173,0.28); color: #4ABBE0; }
+    .badge-b { background: rgba(138,146,152,0.08); border: 1px solid rgba(138,146,152,0.2); color: var(--steel); }
+    .bdot {
+      width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+      animation: bdot 2.8s ease-in-out infinite;
+    }
+    @keyframes bdot { 0%,100% { opacity:1; } 50% { opacity:0.2; } }
+
+    /* H1 */
+    .hero-h1 {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900; line-height: 0.87; text-transform: uppercase;
+      font-size: clamp(4rem, 9.5vw, 8.5rem);
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 28px;
+      text-shadow:
+        0 6px 48px rgba(30,143,173,0.20),
+        0 14px 90px rgba(15,90,120,0.12),
+        0 28px 130px rgba(8,50,80,0.08);
+    }
+
+    /* Clip-path line reveal */
+    .reveal-line { overflow: hidden; display: block; }
+    .reveal-inner {
+      display: block;
+      transform: translateY(110%) skewY(3deg);
+      transition: transform 850ms var(--ease);
+    }
+    .reveal-line.in .reveal-inner { transform: translateY(0) skewY(0deg); }
+    .reveal-line:nth-child(2) .reveal-inner { transition-delay: 120ms; }
+    .reveal-line:nth-child(3) .reveal-inner { transition-delay: 240ms; }
+
+    .city-word {
+      position: relative; display: inline-block;
+      background: linear-gradient(130deg,
+        #74D8EE 0%,
+        #2DB5D2 28%,
+        #1B8FAD 58%,
+        #0F5E80 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 28px rgba(45,181,210,0.55)) drop-shadow(0 0 8px rgba(100,220,240,0.22));
+    }
+
+    .scramble-target { display: inline-block; }
+
+    /* Sub */
+    .hero-sub {
+      font-size: 15px; color: var(--muted); line-height: 1.8;
+      max-width: 440px; margin-bottom: 38px;
+      opacity: 0; animation: fu 700ms var(--ease) 900ms forwards;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    @keyframes fu { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+    .hero-ctas  { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; opacity:0; animation: fu 700ms var(--ease) 1020ms forwards; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; opacity:0; animation: fu 700ms var(--ease) 1120ms forwards; }
+    .pill {
+      font-size: 12px; font-weight: 500; padding: 6px 13px; border-radius: 100px;
+      background: rgba(238,233,226,0.04); border: 1px solid rgba(238,233,226,0.08);
+      color: var(--muted); display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+    }
+    .pdot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+    /* ── HERO RIGHT: WINDOW SCENE ───────────────── */
+    .hero-right {
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 32px 64px; position: relative; z-index: 2;
+      opacity: 0; animation: fu 1s var(--ease) 200ms forwards;
+    }
+    @media (min-width: 1080px) { .hero-right { padding: 80px 60px 80px 0; } }
+
+    .win-scene { position: relative; display: flex; align-items: center; justify-content: center; }
+
+    /* Halos — cold blue */
+    .halo { position: absolute; border-radius: 50%; }
+    .ha { width: 380px; height: 380px; border: 1px solid rgba(30,143,173,0.10); animation: hb 8s ease-in-out infinite; }
+    .hb { width: 295px; height: 295px; border: 1px solid rgba(30,143,173,0.16); animation: hb 8s ease-in-out 1.6s infinite; }
+    .hc { width: 212px; height: 212px; border: 1px solid rgba(30,143,173,0.09); animation: hb 8s ease-in-out 3.2s infinite; }
+    @keyframes hb { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.07); opacity:0.5; } }
+
+    .halo-glow {
+      position: absolute; width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(116,216,238,0.08) 0%,
+        rgba(45,181,210,0.16) 25%,
+        rgba(30,143,173,0.10) 50%,
+        transparent 72%);
+      animation: gp 5.5s ease-in-out infinite;
+    }
+    .halo-glow2 {
+      position: absolute; width: 190px; height: 190px; border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(160,235,250,0.14) 0%,
+        rgba(45,181,210,0.22) 35%,
+        transparent 100%);
+      animation: gp2 4s ease-in-out 0.8s infinite;
+      mix-blend-mode: screen;
+    }
+    @keyframes gp  { 0%,100% { opacity:0.5; transform:scale(0.9);  } 50% { opacity:1;    transform:scale(1.15); } }
+    @keyframes gp2 { 0%,100% { opacity:0.35;transform:scale(0.85); } 50% { opacity:0.75; transform:scale(1.08); } }
+
+    /* Measurement lines (blueprint feel) */
+    .measure-h {
+      position: absolute; left: -32px; right: -32px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(30,143,173,0.25) 20%, rgba(30,143,173,0.25) 80%, transparent);
+      animation: mb 6s ease-in-out infinite;
+    }
+    .measure-v {
+      position: absolute; top: -28px; bottom: -28px; width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(30,143,173,0.25) 20%, rgba(30,143,173,0.25) 80%, transparent);
+      animation: mb 6s ease-in-out 1.5s infinite;
+    }
+    @keyframes mb { 0%,100% { opacity:0.4; } 50% { opacity:0.9; } }
+    .measure-dot {
+      position: absolute; width: 4px; height: 4px; border-radius: 50%;
+      background: var(--accent-hi); box-shadow: 0 0 8px rgba(45,181,210,0.8);
+    }
+
+    /* Window float */
+    @keyframes fl { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-18px); } }
+    .win-float { animation: fl 9s ease-in-out infinite; }
+
+    /* Window open/shimmer animation */
+    @keyframes shutterOpen {
+      0%   { height: 80px; opacity:0.7; }
+      30%  { height: 20px; opacity:1; }
+      60%  { height: 50px; }
+      100% { height: 30px; opacity:1; }
+    }
+
+    /* ── MARQUEE ────────────────────────────────── */
+    .mq { background: var(--accent); overflow: hidden; padding: 16px 0; border-top: 1px solid rgba(0,0,0,0.2); border-bottom: 1px solid rgba(0,0,0,0.28); }
+    .mq-track { display: flex; width: max-content; animation: mscr 32s linear infinite; will-change: transform; }
+    .mq-track:hover { animation-play-state: paused; }
+    @keyframes mscr { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+    .mq-item {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 800; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.95); white-space: nowrap; padding: 0 22px;
+    }
+    .mq-sep { color: rgba(255,255,255,0.32); margin: 0 6px; }
+
+    /* ── STATS ──────────────────────────────────── */
+    .stats { background: rgba(12,15,20,0.6); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stats-in {
+      max-width: 1380px; margin: 0 auto; padding: 60px 32px;
+      display: grid; grid-template-columns: repeat(2,1fr);
+    }
+    @media (min-width: 768px) { .stats-in { grid-template-columns: repeat(4,1fr); } }
+    .stat { text-align: center; padding: 0 20px; position: relative; }
+    .stat + .stat::before { content:''; position:absolute; left:0; top:18%; bottom:18%; width:1px; background: rgba(30,143,173,0.12); }
+    .stat-num {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900; font-size: clamp(2.6rem,5vw,4.2rem);
+      line-height: 1; color: var(--accent-hi); margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-lbl { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+
+    /* ── SECTION SHELL ──────────────────────────── */
+    .section { padding: 112px 32px; }
+    .wrap { max-width: 1380px; margin: 0 auto; }
+
+    .sec-eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--accent); display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    }
+    .sec-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); flex-shrink:0; }
+
+    .sec-h {
+      font-family: 'Big Shoulders Display', sans-serif;
+      font-weight: 900; font-size: clamp(2.8rem,6vw,5rem);
+      line-height: 0.88; text-transform: uppercase; color: var(--text);
+      margin-bottom: 16px;
+    }
+    .sec-sub { font-size: 15px; color: var(--muted); max-width: 480px; line-height: 1.75; }
+
+    /* ── 3D TILT CARDS ──────────────────────────── */
+    .services-grid {
+      display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 56px;
+    }
+    @media (min-width: 800px) { .services-grid { grid-template-columns: 1.7fr 1fr; grid-template-rows: auto auto; } }
+
+    .card3d {
+      background: var(--card);
+      border: 1px solid rgba(138,146,152,0.08);
+      border-radius: 14px; padding: 36px;
+      position: relative; overflow: hidden;
+      transform-style: preserve-3d;
+      transform: perspective(900px);
+      transition: transform 400ms var(--ease), box-shadow 400ms var(--ease), border-color 300ms;
+      will-change: transform;
+    }
+    .card3d:hover { border-color: rgba(30,143,173,0.30); box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 6px 20px rgba(30,143,173,0.10); }
+
+    .card3d::before {
+      content:''; position:absolute; inset:-1px; border-radius:15px; z-index:0;
+      background: radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgba(30,143,173,0.18), transparent 65%);
+      opacity:0; transition:opacity 300ms var(--ease);
+      pointer-events:none;
+    }
+    .card3d:hover::before { opacity:1; }
+
+    .card3d::after {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px; z-index:2;
+      background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent-hi) 50%, var(--accent) 70%, transparent);
+      opacity:0; transition:opacity 300ms var(--ease);
+    }
+    .card3d:hover::after { opacity:1; }
+
+    .card3d > * { position:relative; z-index:1; }
+    .card3d.feat { grid-row:span 2; padding:44px; }
+
+    .card-num {
+      position:absolute; top:8px; right:16px; z-index:0;
+      font-family:'Big Shoulders Display',sans-serif;
+      font-weight:900; font-size:8rem; line-height:1;
+      color:rgba(30,143,173,0.04); user-select:none; pointer-events:none;
+    }
+    .card-ico {
+      width:48px; height:48px;
+      background: rgba(30,143,173,0.10); border:1px solid rgba(30,143,173,0.22);
+      border-radius:11px; display:flex; align-items:center; justify-content:center;
+      margin-bottom:22px;
+      transition: transform 360ms var(--ease), background 250ms;
+    }
+    .card3d:hover .card-ico { transform:scale(1.12) rotate(-10deg); background:rgba(30,143,173,0.20); }
+    .card-ico svg { width:24px; height:24px; color:var(--accent-hi); }
+
+    .card-title {
+      font-family:'Big Shoulders Display',sans-serif;
+      font-weight:800; font-size:clamp(1.5rem,3vw,2.3rem);
+      line-height:0.9; text-transform:uppercase; color:var(--text); margin-bottom:14px;
+    }
+    .card-desc { font-size:14px; color:var(--muted); line-height:1.72; }
+    .card-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:22px; }
+    .ctag {
+      font-size:11px; font-weight:500; padding:4px 11px; border-radius:3px;
+      background:rgba(238,233,226,0.05); border:1px solid rgba(238,233,226,0.09);
+      color:var(--muted);
+    }
+    .card-badge-re {
+      background: rgba(30,143,173,0.08); border:1px solid rgba(30,143,173,0.18);
+      border-radius:8px; padding:14px 18px; margin-top:26px;
+      display:flex; flex-wrap:wrap; gap:8px 20px;
+    }
+    .card-badge-re span { font-size:13px; color:var(--muted); }
+    .card-badge-re span strong { color:var(--text); font-weight:600; }
+    .card-badge-re .hi { color:var(--accent-hi); }
+    .card-badge-re .hi strong { color:var(--accent-hi); }
+
+    .trust {
+      margin-top:14px; background:var(--card); border:1px solid rgba(30,143,173,0.14);
+      border-radius:14px; padding:30px 36px;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:22px;
+    }
+    .trust-big { font-family:'Big Shoulders Display',sans-serif; font-weight:900; font-size:3rem; line-height:1; color:var(--text); }
+    .trust-lbl { font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-bottom:7px; }
+    .trust-sub { font-size:13px; color:var(--muted); margin-top:5px; max-width:300px; line-height:1.5; }
+    .cert { display:flex; align-items:center; gap:12px; background:rgba(30,143,173,0.08); border:1px solid rgba(30,143,173,0.18); border-radius:10px; padding:14px 18px; }
+    .cert-ico { width:42px; height:42px; flex-shrink:0; background:rgba(30,143,173,0.12); border:1px solid rgba(30,143,173,0.25); border-radius:9px; display:flex; align-items:center; justify-content:center; }
+    .cert-ico svg { width:20px; height:20px; color:var(--accent-hi); }
+    .cert-lbl { font-size:10px; font-weight:600; letter-spacing:0.09em; text-transform:uppercase; color:var(--muted); }
+    .cert-val { font-size:14px; font-weight:500; color:var(--text); }
+
+    /* ── REVIEWS CAROUSEL ───────────────────────── */
+    .reviews-section {
+      padding: 112px 0; overflow:hidden;
+      background: rgba(10,13,18,0.5); border-top:1px solid var(--border);
+    }
+    .reviews-header {
+      max-width:1380px; margin:0 auto 56px; padding:0 32px;
+      display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:24px;
+    }
+    .reviews-score-block { display:flex; align-items:center; gap:28px; }
+    .score-big {
+      font-family:'Big Shoulders Display',sans-serif;
+      font-weight:900; font-size:clamp(4rem,8vw,7rem); line-height:1;
+      color:var(--text); letter-spacing:-0.03em;
+    }
+    .score-detail { display:flex; flex-direction:column; gap:6px; }
+    .score-stars { display:flex; gap:4px; }
+    .score-star {
+      width:20px; height:20px; background:#F59E0B;
+      clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    }
+    .score-count { font-size:13px; color:var(--muted); font-weight:500; }
+    .score-label { font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); }
+    .reviews-nav-btns { display:flex; gap:10px; }
+    .rnav {
+      width:44px; height:44px; border-radius:50%;
+      background:rgba(238,233,226,0.05); border:1px solid rgba(238,233,226,0.1);
+      display:flex; align-items:center; justify-content:center;
+      cursor:none; transition:background 220ms var(--ease), border-color 220ms var(--ease), transform 160ms var(--ease);
+    }
+    .rnav:hover { background:rgba(30,143,173,0.15); border-color:rgba(30,143,173,0.4); }
+    .rnav:active { transform:scale(0.92); }
+    .rnav svg { width:16px; height:16px; color:var(--text); }
+
+    .rv-carousel-wrap { position:relative; }
+    .rv-track-outer { overflow:hidden; padding:20px 0 40px; }
+    .rv-track {
+      display:flex; gap:20px;
+      padding: 0 max(32px, calc((100vw - 1380px) / 2));
+      cursor:grab; user-select:none;
+      will-change:transform;
+    }
+    .rv-track.snapping { transition:transform 560ms var(--ease); }
+    .rv-track:active { cursor:grabbing; }
+
+    .rv-carousel-wrap::before,
+    .rv-carousel-wrap::after {
+      content:''; position:absolute; top:0; bottom:0; z-index:2; pointer-events:none;
+      width:clamp(48px,8vw,120px);
+    }
+    .rv-carousel-wrap::before { left:0; background:linear-gradient(to right, rgba(10,13,18,0.98) 0%, transparent 100%); }
+    .rv-carousel-wrap::after  { right:0; background:linear-gradient(to left,  rgba(10,13,18,0.98) 0%, transparent 100%); }
+
+    .rv-card {
+      flex: 0 0 clamp(280px,36vw,420px);
+      background:var(--card); border:1px solid rgba(138,146,152,0.08);
+      border-radius:18px; padding:36px;
+      position:relative; overflow:hidden;
+      transition:opacity 450ms var(--ease), transform 450ms var(--ease), border-color 300ms, box-shadow 300ms;
+      opacity:0.52; transform:scale(0.94);
+    }
+    .rv-card.active {
+      opacity:1; transform:scale(1);
+      border-color:rgba(30,143,173,0.30);
+      box-shadow:0 0 0 1px rgba(30,143,173,0.12), 0 32px 80px rgba(0,0,0,0.6), 0 8px 32px rgba(30,143,173,0.10);
+    }
+    .rv-card::before {
+      content:'\201C'; position:absolute; top:-20px; right:14px;
+      font-family:Georgia,serif; font-size:9rem; line-height:1;
+      color:rgba(30,143,173,0.07); user-select:none; pointer-events:none;
+      transition:color 300ms;
+    }
+    .rv-card.active::before { color:rgba(30,143,173,0.14); }
+    .rv-card::after {
+      content:''; position:absolute; top:0; left:0; right:0; height:1px;
+      background:linear-gradient(90deg, transparent, var(--accent) 40%, var(--accent-hi) 60%, transparent);
+      opacity:0; transition:opacity 350ms var(--ease);
+    }
+    .rv-card.active::after { opacity:1; }
+
+    .rv-stars { display:flex; gap:3px; margin-bottom:18px; }
+    .rv-star {
+      width:14px; height:14px; background:#F59E0B;
+      clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    }
+    .rv-text {
+      font-size:15px; color:var(--muted); line-height:1.75; font-style:italic;
+      margin-bottom:28px; position:relative; z-index:1;
+    }
+    .rv-card.active .rv-text { color:rgba(238,233,226,0.75); }
+    .rv-who { display:flex; align-items:center; gap:14px; }
+    .rv-avt {
+      width:42px; height:42px; border-radius:50%; flex-shrink:0;
+      background:rgba(30,143,173,0.10); border:1px solid rgba(30,143,173,0.22);
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:14px; color:var(--accent-hi);
+      transition:background 300ms, border-color 300ms;
+    }
+    .rv-card.active .rv-avt { background:rgba(30,143,173,0.18); border-color:rgba(30,143,173,0.38); }
+    .rv-name { font-size:13px; font-weight:600; color:var(--text); margin-bottom:2px; }
+    .rv-loc  { font-size:11px; color:var(--muted); display:flex; align-items:center; gap:5px; }
+    .rv-g    { width:14px; height:14px; fill:#4285F4; flex-shrink:0; }
+
+    .rv-dots { display:flex; gap:8px; justify-content:center; margin-top:36px; }
+    .rv-dot {
+      width:6px; height:6px; border-radius:3px;
+      background:rgba(238,233,226,0.18);
+      transition:width 280ms var(--ease), background 280ms var(--ease);
+      cursor:pointer;
+    }
+    .rv-dot.active { width:24px; background:var(--accent); }
+
+    /* ── ZONE ───────────────────────────────────── */
+    .zone-grid { display:grid; grid-template-columns:1fr; gap:56px; margin-top:56px; }
+    @media (min-width:768px) { .zone-grid { grid-template-columns:1fr 1fr; align-items:start; } }
+    .zone-list { display:flex; flex-direction:column; }
+    .zone-item {
+      display:flex; align-items:center; gap:14px;
+      font-size:14px; color:var(--muted); padding:12px 0;
+      border-bottom:1px solid rgba(238,233,226,0.05);
+      transition:color 150ms, padding-left 200ms var(--ease);
+    }
+    .zone-item:hover { color:var(--text); padding-left:8px; }
+    .zone-item::before { content:''; width:8px; height:1px; background:var(--accent); flex-shrink:0; }
+    .zone-item span { color:var(--text); font-weight:500; }
+    .map-w { border-radius:14px; overflow:hidden; border:1px solid var(--border); aspect-ratio:4/3; }
+    .map-w iframe { width:100%; height:100%; border:none; display:block; }
+
+    /* ── ABOUT ──────────────────────────────────── */
+    .about-grid { display:grid; grid-template-columns:1fr; gap:56px; margin-top:56px; align-items:start; }
+    @media (min-width:768px) { .about-grid { grid-template-columns:1fr 310px; } }
+    .about-photo {
+      width:100%; max-width:310px; aspect-ratio:3/4;
+      border-radius:14px; background:var(--card); border:1px solid var(--border);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      position:relative; overflow:hidden;
+    }
+    .about-ini { font-family:'Big Shoulders Display',sans-serif; font-weight:900; font-size:100px; color:rgba(30,143,173,0.12); user-select:none; }
+    .about-note { position:absolute; bottom:14px; font-size:11px; color:var(--muted); text-align:center; padding:0 16px; }
+    .about-intro { font-size:15px; color:var(--muted); line-height:1.8; max-width:500px; margin:14px 0 32px; }
+    .a-row { display:flex; gap:14px; padding:18px 0; border-bottom:1px solid rgba(238,233,226,0.07); transition:padding-left 200ms var(--ease); }
+    .a-row:last-child { border-bottom:none; }
+    .a-row:hover { padding-left:6px; }
+    .a-ico {
+      width:40px; height:40px; flex-shrink:0;
+      background:rgba(30,143,173,0.10); border:1px solid rgba(30,143,173,0.22);
+      border-radius:9px; display:flex; align-items:center; justify-content:center;
+      transition:background 220ms;
+    }
+    .a-row:hover .a-ico { background:rgba(30,143,173,0.20); }
+    .a-ico svg { width:18px; height:18px; color:var(--accent); }
+    .a-lbl { font-size:10px; font-weight:600; letter-spacing:0.09em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+    .a-val { font-size:14px; font-weight:500; color:var(--text); }
+    .a-val a { color:var(--text); text-decoration:none; transition:color 150ms; }
+    .a-val a:hover { color:var(--accent-hi); }
+
+    /* ── CTA ────────────────────────────────────── */
+    .cta { background:rgba(10,13,18,0.5); border-top:1px solid var(--border); }
+    .cta-in {
+      max-width:1380px; margin:0 auto; padding:112px 32px;
+      display:grid; grid-template-columns:1fr; gap:56px;
+    }
+    @media (min-width:1080px) { .cta-in { grid-template-columns:1fr 1fr; align-items:start; } }
+
+    .contact-form {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:14px; padding:40px;
+    }
+    .form-group { margin-bottom:20px; }
+    .form-label { display:block; font-size:11px; font-weight:600; letter-spacing:0.09em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .form-input, .form-select, .form-textarea {
+      width:100%; background:rgba(238,233,226,0.04); border:1px solid rgba(238,233,226,0.1);
+      border-radius:8px; padding:14px 16px; color:var(--text); font-family:'Epilogue',sans-serif;
+      font-size:15px; transition:border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+      outline:none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color:rgba(30,143,173,0.5);
+      box-shadow:0 0 0 3px rgba(30,143,173,0.10);
+    }
+    .form-select { appearance:none; cursor:pointer; }
+    .form-textarea { resize:vertical; min-height:100px; }
+    .form-input::placeholder, .form-textarea::placeholder { color:var(--muted); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width:520px) { .form-row { grid-template-columns:1fr; } }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    .footer {
+      background:#060709; border-top:1px solid rgba(238,233,226,0.06);
+      padding:38px 32px; padding-bottom:max(38px, calc(env(safe-area-inset-bottom) + 88px));
+    }
+    @media (min-width:768px) { .footer { padding-bottom:38px; } }
+    .footer-in {
+      max-width:1380px; margin:0 auto;
+      display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:center;
+    }
+    .footer-brand { font-family:'Big Shoulders Display',sans-serif; font-weight:900; font-size:14px; letter-spacing:0.07em; text-transform:uppercase; color:var(--text); margin-bottom:4px; }
+    .footer-copy { font-size:12px; color:var(--muted); }
+    .footer-links { display:flex; flex-wrap:wrap; gap:18px; }
+    .footer-link { font-size:12px; color:var(--muted); text-decoration:none; transition:color 150ms; }
+    .footer-link:hover { color:var(--text); }
+
+    /* ── STICKY MOBILE ──────────────────────────── */
+    .sticky {
+      position:fixed; bottom:0; left:0; right:0; z-index:499;
+      background:rgba(11,14,19,0.97); backdrop-filter:blur(24px);
+      border-top:1px solid rgba(30,143,173,0.18);
+      padding:10px 14px; padding-bottom:max(10px, env(safe-area-inset-bottom));
+      display:flex; gap:8px;
+    }
+    @media (min-width:768px) { .sticky { display:none; } }
+    .sticky-tel {
+      flex:1; background:var(--accent); color:#fff;
+      font-family:'Big Shoulders Display',sans-serif;
+      font-weight:800; font-size:15px; letter-spacing:0.07em; text-transform:uppercase;
+      padding:14px; border-radius:8px; border:none; cursor:pointer;
+      text-align:center; text-decoration:none;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      box-shadow:0 2px 24px rgba(30,143,173,0.5);
+      transition:transform 160ms var(--ease);
+    }
+    .sticky-tel:active { transform:scale(0.97); }
+    .sticky-devis {
+      flex:1; background:rgba(238,233,226,0.06); color:var(--text);
+      font-weight:600; font-size:14px; padding:14px; border-radius:8px;
+      border:1px solid rgba(238,233,226,0.14); cursor:pointer; text-align:center;
+      text-decoration:none; display:flex; align-items:center; justify-content:center;
+      transition:transform 160ms var(--ease);
+    }
+    .sticky-devis:active { transform:scale(0.97); }
+
+    /* ── REVEAL ─────────────────────────────────── */
+    .rv { opacity:0; transform:translateY(30px); transition:opacity 720ms var(--ease), transform 720ms var(--ease); }
+    .rv.in { opacity:1; transform:translateY(0); }
+    .rv-d1 { transition-delay:80ms; }
+    .rv-d2 { transition-delay:160ms; }
+    .rv-d3 { transition-delay:240ms; }
+    .rv-d4 { transition-delay:320ms; }
+    .rv-d5 { transition-delay:400ms; }
+
+    .title-wrap { overflow:hidden; }
+    .sec-h { transform:translateY(110%); transition:transform 900ms var(--ease); }
+    .title-wrap.in .sec-h { transform:translateY(0); }
+  </style>
+</head>
+<body>
+
+<div id="csr"></div>
+<div id="csr2"></div>
+<div id="spbar"></div>
+
+<!-- ── NAV ───────────────────────────────────────── -->
+<nav class="nav">
+  <div class="nav-in">
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      </div>
+      <div>
+        <div class="logo-name">Zali Fermetures</div>
+        <div class="logo-sub">Montluçon · Allier 03</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <a href="tel:+33614533613" class="nav-tel">06 14 53 36 13</a>
+      <a href="#devis" class="btn btn-accent">Devis gratuit</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <canvas id="grain"></canvas>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-cold-strip" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-bgtext" aria-hidden="true">VOLETS</div>
+
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="eyebrow">
+      <span class="badge badge-a"><span class="bdot"></span>Pose & fabrication</span>
+      <span class="badge badge-b"><span class="bdot"></span>Menuiserie sur mesure</span>
+    </div>
+
+    <h1 class="hero-h1">
+      <span class="reveal-line"><span class="reveal-inner">Fermetures</span></span>
+      <span class="reveal-line"><span class="reveal-inner city-word"><span class="scramble-target" id="scCity">MONTLUCON</span></span></span>
+      <span class="reveal-line" style="opacity:0.4;font-size:0.6em;font-weight:700;letter-spacing:0.02em;"><span class="reveal-inner">&amp; Allier 03</span></span>
+    </h1>
+
+    <p class="hero-sub">
+      Volets roulants · Fenêtres aluminium · Portes de garage<br>
+      Portes d'entrée · Stores &amp; Pergolas sur mesure.<br>
+      <strong>Devis gratuit sous 24h · Pose incluse</strong>
+    </p>
+
+    <div class="hero-ctas">
+      <a href="tel:+33614533613" class="btn btn-accent xl">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.55 2 2 0 0 1 3.6 1.36h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        06 14 53 36 13
+      </a>
+      <a href="#devis" class="btn btn-ghost xl">
+        Devis gratuit
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-pills">
+      <span class="pill"><span class="pdot"></span>Depuis 2018</span>
+      <span class="pill"><span class="pdot"></span>Artisan certifié</span>
+      <span class="pill"><span class="pdot"></span>RE2020 compatible</span>
+      <span class="pill"><span class="pdot"></span>SIRET 842 280 018</span>
+    </div>
+  </div>
+
+  <!-- RIGHT: WINDOW SCENE -->
+  <div class="hero-right">
+    <div class="win-scene" id="winScene">
+      <div class="halo ha" id="ha"></div>
+      <div class="halo hb" id="hb"></div>
+      <div class="halo hc" id="hc"></div>
+      <div class="halo-glow"></div>
+      <div class="halo-glow2"></div>
+
+      <!-- Measure lines blueprint feel -->
+      <div class="measure-h" style="top:calc(50% - 100px);"></div>
+      <div class="measure-h" style="top:calc(50% + 100px);"></div>
+      <div class="measure-v" style="left:calc(50% - 80px);"></div>
+      <div class="measure-v" style="left:calc(50% + 80px);"></div>
+      <div class="measure-dot" style="top:calc(50% - 101px);left:calc(50% - 81px);"></div>
+      <div class="measure-dot" style="top:calc(50% - 101px);right:calc(50% - 81px);"></div>
+      <div class="measure-dot" style="bottom:calc(50% - 101px);left:calc(50% - 81px);"></div>
+      <div class="measure-dot" style="bottom:calc(50% - 101px);right:calc(50% - 81px);"></div>
+
+      <div id="wpx">
+        <div class="win-float">
+          <!-- Window SVG — aluminium frame with volet -->
+          <svg id="winSVG" width="220" height="260" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg"
+               style="filter:drop-shadow(0 0 48px rgba(30,143,173,0.55)) drop-shadow(0 0 16px rgba(45,181,210,0.30));"
+               role="img" aria-label="Fenêtre aluminium avec volet roulant">
+            <defs>
+              <!-- Aluminium frame gradient -->
+              <linearGradient id="gFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="#3A4048"/>
+                <stop offset="22%"  stop-color="#6E7880"/>
+                <stop offset="50%"  stop-color="#9AAAB6"/>
+                <stop offset="78%"  stop-color="#5E6870"/>
+                <stop offset="100%" stop-color="#2E343C"/>
+              </linearGradient>
+              <!-- Glass gradient — cold light -->
+              <linearGradient id="gGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="rgba(100,200,230,0.18)"/>
+                <stop offset="40%"  stop-color="rgba(40,130,170,0.10)"/>
+                <stop offset="100%" stop-color="rgba(10,60,100,0.22)"/>
+              </linearGradient>
+              <!-- Glass reflection -->
+              <linearGradient id="gRefl" x1="0%" y1="0%" x2="60%" y2="100%">
+                <stop offset="0%"   stop-color="rgba(255,255,255,0.22)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </linearGradient>
+              <!-- Volet gradient -->
+              <linearGradient id="gVolet" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%"   stop-color="#1E2430"/>
+                <stop offset="40%"  stop-color="#2A3040"/>
+                <stop offset="100%" stop-color="#16202C"/>
+              </linearGradient>
+              <!-- Shutter box gradient -->
+              <linearGradient id="gBox" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#2A3040"/>
+                <stop offset="50%"  stop-color="#3C4558"/>
+                <stop offset="100%" stop-color="#222838"/>
+              </linearGradient>
+              <filter id="glowBlue"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+
+            <!-- Volet roulant box (top) -->
+            <rect x="8" y="8" width="204" height="28" rx="3" fill="url(#gBox)" stroke="rgba(110,130,150,0.4)" stroke-width="1"/>
+            <!-- Volet slats (partially open) -->
+            <rect x="10" y="36" width="200" height="7"  rx="1" fill="url(#gVolet)" opacity="0.95"/>
+            <rect x="10" y="44" width="200" height="7"  rx="1" fill="url(#gVolet)" opacity="0.88"/>
+            <rect x="10" y="52" width="200" height="7"  rx="1" fill="url(#gVolet)" opacity="0.78"/>
+            <rect x="10" y="60" width="200" height="5"  rx="1" fill="url(#gVolet)" opacity="0.55"/>
+            <!-- Guide rails -->
+            <rect x="8"   y="36" width="6" height="120" rx="2" fill="url(#gFrame)" opacity="0.6"/>
+            <rect x="206" y="36" width="6" height="120" rx="2" fill="url(#gFrame)" opacity="0.6"/>
+
+            <!-- Main window frame -->
+            <rect x="14" y="68" width="192" height="180" rx="4" fill="url(#gFrame)" stroke="rgba(160,180,195,0.25)" stroke-width="1"/>
+            <!-- Frame inner cutout -->
+            <rect x="22" y="76" width="176" height="164" rx="2" fill="url(#gGlass)"/>
+            <!-- Center mullion (vertical) -->
+            <rect x="108" y="76" width="5" height="164" fill="url(#gFrame)" opacity="0.85"/>
+            <!-- Center mullion (horizontal) -->
+            <rect x="22" y="155" width="176" height="5" fill="url(#gFrame)" opacity="0.85"/>
+            <!-- Glass reflection -->
+            <rect x="22" y="76" width="88" height="164" rx="2" fill="url(#gRefl)" opacity="0.7"/>
+
+            <!-- Handle left panel -->
+            <rect x="100" y="148" width="8" height="22" rx="4" fill="url(#gFrame)" stroke="rgba(180,200,215,0.4)" stroke-width="0.8"/>
+            <!-- Handle right panel -->
+            <rect x="113" y="148" width="8" height="22" rx="4" fill="url(#gFrame)" stroke="rgba(180,200,215,0.4)" stroke-width="0.8"/>
+
+            <!-- Interior light hint through glass -->
+            <rect x="28" y="82" width="74" height="72" rx="1" fill="rgba(200,230,245,0.05)"/>
+            <rect x="118" y="82" width="74" height="72" rx="1" fill="rgba(160,210,230,0.04)"/>
+
+            <!-- Accent glow line on frame top -->
+            <rect x="22" y="68" width="176" height="1.5" rx="0.75" fill="url(#gRefl)" filter="url(#glowBlue)" opacity="0.8"/>
+
+            <!-- Energy label -->
+            <rect x="140" y="190" width="42" height="22" rx="4" fill="rgba(30,143,173,0.15)" stroke="rgba(30,143,173,0.35)" stroke-width="0.8"/>
+            <text x="161" y="205" text-anchor="middle" font-family="'Big Shoulders Display',sans-serif" font-weight="700" font-size="9" fill="rgba(45,181,210,0.9)" letter-spacing="0.5">RE2020</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ──────────────────────────────────── -->
+<div class="mq" aria-hidden="true">
+  <div class="mq-track">
+    <span class="mq-item">Volets roulants <span class="mq-sep">·</span> Motorisation <span class="mq-sep">·</span> Fenêtres aluminium <span class="mq-sep">·</span> Portes de garage <span class="mq-sep">·</span> Stores banne <span class="mq-sep">·</span> Pergolas <span class="mq-sep">·</span> Isolation RE2020 <span class="mq-sep">·</span> Allier 03 <span class="mq-sep">·</span> </span>
+    <span class="mq-item">Volets roulants <span class="mq-sep">·</span> Motorisation <span class="mq-sep">·</span> Fenêtres aluminium <span class="mq-sep">·</span> Portes de garage <span class="mq-sep">·</span> Stores banne <span class="mq-sep">·</span> Pergolas <span class="mq-sep">·</span> Isolation RE2020 <span class="mq-sep">·</span> Allier 03 <span class="mq-sep">·</span> </span>
+  </div>
+</div>
+
+<!-- ── STATS ─────────────────────────────────────── -->
+<div class="stats">
+  <div class="stats-in">
+    <div class="stat rv">
+      <div class="stat-num" data-count="7" data-sfx=" ans">0</div>
+      <div class="stat-lbl">D'expérience</div>
+    </div>
+    <div class="stat rv rv-d1">
+      <div class="stat-num" data-count="24" data-sfx="h">0</div>
+      <div class="stat-lbl">Délai devis</div>
+    </div>
+    <div class="stat rv rv-d2">
+      <div class="stat-num" data-count="5" data-sfx="★">0</div>
+      <div class="stat-lbl">Note Google</div>
+    </div>
+    <div class="stat rv rv-d3">
+      <div class="stat-num" data-count="50" data-sfx="km">0</div>
+      <div class="stat-lbl">Zone couverte</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SERVICES ──────────────────────────────────── -->
+<section class="section" style="background:var(--bg);">
+  <div class="wrap">
+    <div class="rv"><div class="sec-eyebrow">Prestations</div></div>
+    <div class="title-wrap rv">
+      <h2 class="sec-h">Fermetures<br>&amp; Menuiserie</h2>
+    </div>
+    <p class="sec-sub rv rv-d1">Volets, fenêtres, portes — tout posé par un artisan local, sans intermédiaire.</p>
+
+    <div class="services-grid">
+      <!-- Featured -->
+      <div class="card3d feat rv rv-d1">
+        <span class="card-num" aria-hidden="true">01</span>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="3" rx="1"/><rect x="2" y="8"  width="20" height="3" rx="1" opacity=".7"/><rect x="2" y="13" width="20" height="3" rx="1" opacity=".5"/><rect x="2" y="18" width="20" height="3" rx="1" opacity=".3"/></svg>
+        </div>
+        <div class="card-title">Volets<br>Roulants</div>
+        <p class="card-desc">Motorisés, manuels ou solaires — installation complète avec caisson intégré ou rapporté. Compatible domotique et télécommande. Isolation thermique et phonique renforcée.</p>
+        <div class="card-tags">
+          <span class="ctag">Motorisation</span>
+          <span class="ctag">Solaire</span>
+          <span class="ctag">Aluminium</span>
+          <span class="ctag">Domotique</span>
+          <span class="ctag">Caisson intégré</span>
+          <span class="ctag">Rénovation</span>
+        </div>
+        <div class="card-badge-re">
+          <span><strong>Économies</strong> · Jusqu'à 25% sur la facture énergie</span>
+          <span class="hi"><strong>Pose comprise</strong> · Devis sur mesure</span>
+        </div>
+      </div>
+
+      <div class="card3d rv rv-d2">
+        <span class="card-num" aria-hidden="true">02</span>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </div>
+        <div class="card-title">Fenêtres<br>&amp; Baies</div>
+        <p class="card-desc">PVC, aluminium, bois — simple ou double vitrage. Pose en rénovation ou neuf. Normes RE2020.</p>
+        <div class="card-tags">
+          <span class="ctag">Aluminium</span>
+          <span class="ctag">PVC</span>
+          <span class="ctag">RE2020</span>
+        </div>
+      </div>
+
+      <div class="card3d rv rv-d3">
+        <span class="card-num" aria-hidden="true">03</span>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect x="9" y="11" width="14" height="10" rx="1"/><path d="m12 15 2 2 4-4"/></svg>
+        </div>
+        <div class="card-title">Portes<br>de Garage</div>
+        <p class="card-desc">Sectionnelles, basculantes ou roulantes. Motorisation disponible. Sécurité anti-intrusion.</p>
+        <div class="card-tags">
+          <span class="ctag">Sectionnelle</span>
+          <span class="ctag">Motorisation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Extra services row -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px;">
+      <div class="card3d rv rv-d2" style="grid-row:unset;">
+        <span class="card-num" aria-hidden="true">04</span>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <div class="card-title">Portes<br>d'Entrée</div>
+        <p class="card-desc">Sécurité, isolation et design — pose et réglage inclus.</p>
+        <div class="card-tags"><span class="ctag">Blindée</span><span class="ctag">Isolation</span></div>
+      </div>
+      <div class="card3d rv rv-d3" style="grid-row:unset;">
+        <span class="card-num" aria-hidden="true">05</span>
+        <div class="card-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-7h6v7"/></svg>
+        </div>
+        <div class="card-title">Stores<br>&amp; Pergolas</div>
+        <p class="card-desc">Stores banne motorisés, pergolas bioclimatiques — sur mesure.</p>
+        <div class="card-tags"><span class="ctag">Motorisé</span><span class="ctag">Bioclimatique</span></div>
+      </div>
+    </div>
+
+    <div class="trust rv" style="margin-top:14px;">
+      <div>
+        <div class="trust-lbl">Conformité réglementaire</div>
+        <div class="trust-big">RE2020</div>
+        <div class="trust-sub">Toutes les installations sont conformes aux normes de performance énergétique en vigueur — éligibles MaPrimeRénov'.</div>
+      </div>
+      <div class="cert">
+        <div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9,12 12,15 16,9"/></svg></div>
+        <div>
+          <div class="cert-lbl">Artisan</div>
+          <div class="cert-val">Qualifié & assuré</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AVIS CAROUSEL ──────────────────────────────── -->
+<section class="reviews-section" id="avis">
+  <div class="reviews-header rv">
+    <div>
+      <div class="sec-eyebrow" style="margin-bottom:20px;">Avis clients</div>
+      <div class="reviews-score-block">
+        <div class="score-big">5.0</div>
+        <div class="score-detail">
+          <div class="score-stars">
+            <div class="score-star"></div><div class="score-star"></div>
+            <div class="score-star"></div><div class="score-star"></div><div class="score-star"></div>
+          </div>
+          <div class="score-count">5 avis vérifiés</div>
+          <div class="score-label">Note Google</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:16px;">
+      <div class="reviews-nav-btns">
+        <button class="rnav" id="rvPrev" aria-label="Avis précédent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="rnav" id="rvNext" aria-label="Avis suivant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="rv-dots" id="rvDots"></div>
+    </div>
+  </div>
+
+  <div class="rv-carousel-wrap">
+    <div class="rv-track-outer">
+      <div class="rv-track" id="rvTrack">
+
+        <div class="rv-card">
+          <div class="rv-stars"><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div></div>
+          <p class="rv-text">Fabrice a posé deux volets roulants motorisés chez moi. Travail propre, rapide, rien à redire. La télécommande fonctionne parfaitement. Je recommande sans hésiter.</p>
+          <div class="rv-who">
+            <div class="rv-avt">MC</div>
+            <div>
+              <div class="rv-name">Marie-Claire</div>
+              <div class="rv-loc">
+                <svg class="rv-g" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                Montluçon
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv-card">
+          <div class="rv-stars"><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div></div>
+          <p class="rv-text">Remplacement de trois fenêtres en aluminium, pose soignée, sans dégât sur les murs. Très professionnel, ponctuel et prix honnête. Nette amélioration de l'isolation.</p>
+          <div class="rv-who">
+            <div class="rv-avt">PL</div>
+            <div>
+              <div class="rv-name">Patrick L.</div>
+              <div class="rv-loc">
+                <svg class="rv-g" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                Commentry
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv-card">
+          <div class="rv-stars"><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div></div>
+          <p class="rv-text">Porte de garage sectionnelle posée en une matinée. Motorisation impeccable, finition parfaite. Fabrice est sérieux et à l'écoute. Je le recommande à tous mes voisins.</p>
+          <div class="rv-who">
+            <div class="rv-avt">JM</div>
+            <div>
+              <div class="rv-name">Jean-Marc</div>
+              <div class="rv-loc">
+                <svg class="rv-g" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                Domérat
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv-card">
+          <div class="rv-stars"><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div></div>
+          <p class="rv-text">Devis clair en 24h, respect du délai annoncé et du prix. Les volets sont bien isolants, on sent la différence sur la facture. Artisan sérieux, c'est rare.</p>
+          <div class="rv-who">
+            <div class="rv-avt">SB</div>
+            <div>
+              <div class="rv-name">Sylvie B.</div>
+              <div class="rv-loc">
+                <svg class="rv-g" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                Désertines
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv-card">
+          <div class="rv-stars"><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div><div class="rv-star"></div></div>
+          <p class="rv-text">Store banne motorisé pour la terrasse, pose en deux heures, résultat superbe. Fabrice est sympa, efficace, et ça coûte bien moins cher qu'une grande enseigne.</p>
+          <div class="rv-who">
+            <div class="rv-avt">TD</div>
+            <div>
+              <div class="rv-name">Thierry D.</div>
+              <div class="rv-loc">
+                <svg class="rv-g" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                Néris-les-Bains
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ZONE ───────────────────────────────────────── -->
+<section class="section" style="background:var(--bg);">
+  <div class="wrap">
+    <div class="rv"><div class="sec-eyebrow">Zone d'intervention</div></div>
+    <div class="title-wrap rv"><h2 class="sec-h">Montluçon<br>&amp; Allier</h2></div>
+    <div class="zone-grid">
+      <div class="rv rv-d1">
+        <p class="sec-sub" style="margin-bottom:30px;">Basé à Montluçon, Fabrice intervient sur tout le département de l'Allier et les communes limitrophes.</p>
+        <div class="zone-list">
+          <div class="zone-item"><span>Montluçon</span> — siège</div>
+          <div class="zone-item"><span>Commentry</span></div>
+          <div class="zone-item"><span>Domérat</span></div>
+          <div class="zone-item"><span>Désertines</span></div>
+          <div class="zone-item"><span>Néris-les-Bains</span></div>
+          <div class="zone-item"><span>Huriel</span></div>
+          <div class="zone-item"><span>Montmarault</span></div>
+          <div class="zone-item"><span>Moulins</span></div>
+          <div class="zone-item">Rayon <strong style="color:var(--text)">~50 km</strong></div>
+        </div>
+      </div>
+      <div class="map-w rv rv-d2">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d87000!2d2.6033!3d46.3408!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f5fbbf4c1a5e1d%3A0x40ca9b4bdb4c3f0!2sMontlu%C3%A7on!5e0!3m2!1sfr!2sfr!4v1" allowfullscreen="" loading="eager" referrerpolicy="no-referrer-when-downgrade" title="Zone d'intervention Zali Fermetures Montluçon"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────── -->
+<section class="section" style="background:rgba(10,13,18,0.5);border-top:1px solid var(--border);">
+  <div class="wrap">
+    <div class="rv"><div class="sec-eyebrow">L'artisan</div></div>
+    <div class="about-grid">
+      <div class="rv rv-d1">
+        <div class="title-wrap"><h2 class="sec-h">Fabrice<br>Racel</h2></div>
+        <p class="about-intro">Artisan fermeturiste installé en Allier depuis 2018, spécialisé dans la pose de volets roulants, fenêtres aluminium et portes de garage. Un seul interlocuteur du devis à la réception, sans sous-traitance.</p>
+        <div class="a-row">
+          <div class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+          <div><div class="a-lbl">SIRET</div><div class="a-val">842 280 018 00016 — NAF 4332A</div></div>
+        </div>
+        <div class="a-row">
+          <div class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.55 2 2 0 0 1 3.6 1.36h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><div class="a-lbl">Téléphone</div><div class="a-val"><a href="tel:+33614533613">06 14 53 36 13</a></div></div>
+        </div>
+        <div class="a-row">
+          <div class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="a-lbl">Adresse</div><div class="a-val">5 chemin de la Buse, 03100 Montluçon</div></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;" class="rv rv-d2">
+        <div class="about-photo">
+          <div class="about-ini">FR</div>
+          <div class="about-note">Photo à intégrer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA + FORM ──────────────────────────────────── -->
+<section class="cta" id="devis">
+  <div class="cta-in">
+    <div class="rv">
+      <div class="sec-eyebrow">Contact</div>
+      <div class="title-wrap"><h2 class="sec-h">Votre devis<br>gratuit</h2></div>
+      <p style="font-size:15px;color:var(--muted);line-height:1.8;max-width:400px;margin-top:14px;margin-bottom:40px;">Décrivez votre projet — Fabrice vous rappelle sous 24h avec un devis clair, gratuit, sans engagement.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-bottom:32px;">
+        <a href="tel:+33614533613" class="btn btn-accent xl">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.55 2 2 0 0 1 3.6 1.36h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Appeler Fabrice
+        </a>
+        <span style="font-size:12px;color:var(--muted);">Ou remplissez le formulaire →</span>
+      </div>
+    </div>
+    <div class="contact-form rv rv-d2">
+      <form action="mailto:zalifermetures@gmail.com" method="post" enctype="text/plain">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="prenom">Prénom</label>
+            <input class="form-input" type="text" id="prenom" name="prenom" placeholder="Votre prénom" required autocomplete="given-name">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nom">Nom</label>
+            <input class="form-input" type="text" id="nom" name="nom" placeholder="Votre nom" required autocomplete="family-name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tel">Téléphone</label>
+          <input class="form-input" type="tel" id="tel" name="tel" placeholder="06 XX XX XX XX" required autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="service">Type de prestation</label>
+          <select class="form-select form-input" id="service" name="service" required>
+            <option value="" disabled selected>Choisir une prestation…</option>
+            <option>Volet roulant</option>
+            <option>Fenêtres / Baies vitrées</option>
+            <option>Porte de garage</option>
+            <option>Porte d'entrée</option>
+            <option>Store / Pergola</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="msg">Votre projet</label>
+          <textarea class="form-textarea" id="msg" name="msg" placeholder="Décrivez votre projet (type de fenêtre, dimension approximative, maison/appartement…)"></textarea>
+        </div>
+        <button type="submit" class="btn btn-accent" style="width:100%;justify-content:center;padding:16px 24px;font-size:16px;">
+          Envoyer ma demande
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-in">
+    <div>
+      <div class="footer-brand">Zali Fermetures</div>
+      <div class="footer-copy">© 2025 — Montluçon, Allier 03</div>
+    </div>
+    <div class="footer-links">
+      <span class="footer-link">SIRET 842 280 018 00016</span>
+      <a href="tel:+33614533613" class="footer-link">06 14 53 36 13</a>
+      <span class="footer-link">NAF 4332A</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── STICKY MOBILE ─────────────────────────────── -->
+<div class="sticky">
+  <a href="tel:+33614533613" class="sticky-tel">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.55 2 2 0 0 1 3.6 1.36h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Appeler
+  </a>
+  <a href="#devis" class="sticky-devis">Devis gratuit</a>
+</div>
+
+<!-- ── JS ─────────────────────────────────────────── -->
+<script>
+(function(){
+  var EASE = 'cubic-bezier(0.23,1,0.32,1)';
+
+  /* ── CURSOR ─────────────────────────────── */
+  var csr  = document.getElementById('csr');
+  var csr2 = document.getElementById('csr2');
+  var mx=0,my=0,cx=0,cy=0,cx2=0,cy2=0;
+  if (window.matchMedia('(hover:hover)').matches) {
+    document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;},{passive:true});
+    (function loop(){
+      cx  += (mx-cx)  * 0.45; cy  += (my-cy)  * 0.45;
+      cx2 += (mx-cx2) * 0.12; cy2 += (my-cy2) * 0.12;
+      csr.style.left=cx+'px';   csr.style.top=cy+'px';
+      csr2.style.left=cx2+'px'; csr2.style.top=cy2+'px';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ── SCROLL PROGRESS ────────────────────── */
+  var spbar = document.getElementById('spbar');
+  window.addEventListener('scroll',function(){
+    spbar.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
+  },{passive:true});
+
+  /* ── GRAIN CANVAS ───────────────────────── */
+  var grain = document.getElementById('grain');
+  var gctx  = grain.getContext('2d');
+  var frame=0; var SZ=512;
+  grain.width=SZ; grain.height=SZ;
+  grain.style.width='100%'; grain.style.height='100%';
+  function drawGrain(){
+    var img=gctx.createImageData(SZ,SZ); var d=img.data;
+    for(var i=0;i<d.length;i+=4){var v=Math.random()*255;d[i]=v;d[i+1]=v;d[i+2]=v;d[i+3]=20;}
+    gctx.putImageData(img,0,0);
+  }
+  (function grainLoop(){if(frame%2===0)drawGrain();frame++;requestAnimationFrame(grainLoop);})();
+
+  /* ── CHAR SCRAMBLE ──────────────────────── */
+  var scCity  = document.getElementById('scCity');
+  var CHARS   = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$@%&';
+  var TARGET  = 'MONTLUCON';
+  var revealed= new Array(TARGET.length).fill(false);
+  var scFrame = 0;
+  function scrambleTick(){
+    var out='';
+    for(var i=0;i<TARGET.length;i++){
+      if(revealed[i]){out+=TARGET[i];continue;}
+      var age=Math.max(0,scFrame-i*8);
+      if(age>26){revealed[i]=true;out+=TARGET[i];}
+      else{out+=CHARS[Math.floor(Math.random()*CHARS.length)];}
+    }
+    scCity.textContent=out; scFrame++;
+    if(revealed.every(function(r){return r;}))return;
+    setTimeout(scrambleTick,38);
+  }
+  setTimeout(scrambleTick,350);
+
+  /* ── CLIP-PATH REVEALS ──────────────────── */
+  setTimeout(function(){
+    document.querySelectorAll('.reveal-line').forEach(function(l){l.classList.add('in');});
+  },80);
+
+  /* ── PARALLAX KEY SCENE ─────────────────── */
+  var wpx=document.getElementById('wpx');
+  var ha=document.getElementById('ha'),hb=document.getElementById('hb'),hc=document.getElementById('hc');
+  var ptx=0,pty=0,pctx=0,pcty=0;
+  if(window.innerWidth>=1080){
+    window.addEventListener('mousemove',function(e){
+      ptx=(e.clientX/window.innerWidth-0.5)*2;
+      pty=(e.clientY/window.innerHeight-0.5)*2;
+    },{passive:true});
+    (function ploop(){
+      pctx+=(ptx-pctx)*0.055; pcty+=(pty-pcty)*0.055;
+      if(wpx) wpx.style.transform='translate('+(pctx*14)+'px,'+(pcty*10)+'px)';
+      if(ha)  ha.style.transform='translate('+(pctx*4)+'px,'+(pcty*3)+'px)';
+      if(hb)  hb.style.transform='translate('+(pctx*8)+'px,'+(pcty*5)+'px)';
+      if(hc)  hc.style.transform='translate('+(pctx*12)+'px,'+(pcty*8)+'px)';
+      requestAnimationFrame(ploop);
+    })();
+  }
+
+  /* ── 3D TILT CARDS ──────────────────────── */
+  document.querySelectorAll('.card3d').forEach(function(card){
+    var MAX=10;
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect();
+      var x=e.clientX-r.left, y=e.clientY-r.top;
+      var cx=r.width/2, cy=r.height/2;
+      var rx=((y-cy)/cy)*-MAX, ry=((x-cx)/cx)*MAX;
+      card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) scale3d(1.025,1.025,1.025)';
+      card.style.transition='transform 80ms linear, box-shadow 200ms, border-color 200ms';
+      card.style.setProperty('--mx',x+'px');
+      card.style.setProperty('--my',y+'px');
+    });
+    card.addEventListener('mouseleave',function(){
+      card.style.transform='perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
+      card.style.transition='transform 600ms '+EASE+', box-shadow 400ms, border-color 300ms';
+    });
+  });
+
+  /* ── SLOT COUNTERS ──────────────────────── */
+  function slotCount(el){
+    var target=parseInt(el.dataset.count,10);
+    var sfx=el.dataset.sfx||'';
+    var steps=28, step=0;
+    function tick(){
+      step++;
+      var eased=1-Math.pow(1-step/steps,4);
+      el.textContent=Math.round(eased*target)+sfx;
+      if(step<steps)setTimeout(tick,55);
+      else el.textContent=target+sfx;
+    }
+    tick();
+  }
+
+  /* ── INTERSECTION OBSERVERS ─────────────── */
+  var rvObs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target);}});
+  },{threshold:0.1});
+  document.querySelectorAll('.rv').forEach(function(el){rvObs.observe(el);});
+
+  var twObs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');twObs.unobserve(e.target);}});
+  },{threshold:0.15});
+  document.querySelectorAll('.title-wrap').forEach(function(el){twObs.observe(el);});
+
+  var cntObs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){slotCount(e.target);cntObs.unobserve(e.target);}});
+  },{threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){cntObs.observe(el);});
+
+  /* ── REVIEWS CAROUSEL ───────────────────── */
+  (function(){
+    var track=document.getElementById('rvTrack');
+    var dotsWrap=document.getElementById('rvDots');
+    var btnPrev=document.getElementById('rvPrev');
+    var btnNext=document.getElementById('rvNext');
+    if(!track)return;
+    var cards=Array.from(track.querySelectorAll('.rv-card'));
+    var n=cards.length, current=0;
+    var autoTimer, isDragging=false, startX=0, dragDelta=0;
+    var GAP=20;
+
+    cards.forEach(function(_,i){
+      var d=document.createElement('button');
+      d.className='rv-dot'+(i===0?' active':'');
+      d.setAttribute('aria-label','Avis '+(i+1));
+      d.addEventListener('click',function(){goTo(i);});
+      dotsWrap.appendChild(d);
+    });
+
+    function getCardWidth(){ return cards[0]?cards[0].offsetWidth+GAP:420; }
+    function getOffset(idx){
+      var cw=getCardWidth();
+      var vw=track.parentElement.offsetWidth;
+      var padL=Math.max(32,(window.innerWidth-1380)/2);
+      return padL+idx*cw-(vw-(cw-GAP))/2;
+    }
+    function updateActive(idx){
+      cards.forEach(function(c,i){c.classList.toggle('active',i===idx);});
+      dotsWrap.querySelectorAll('.rv-dot').forEach(function(d,i){d.classList.toggle('active',i===idx);});
+    }
+    function snap(idx,animate){
+      current=((idx%n)+n)%n;
+      var offset=getOffset(current);
+      if(animate){
+        track.classList.add('snapping');
+        track.style.transform='translateX('+(-offset)+'px)';
+        setTimeout(function(){track.classList.remove('snapping');},580);
+      } else {
+        track.style.transform='translateX('+(-offset)+'px)';
+      }
+      updateActive(current);
+    }
+    function goTo(idx){clearTimeout(autoTimer);snap(idx,true);startAuto();}
+    function startAuto(){autoTimer=setTimeout(function(){snap(current+1,true);startAuto();},4200);}
+
+    snap(0,false); startAuto();
+    btnPrev.addEventListener('click',function(){goTo(current-1);});
+    btnNext.addEventListener('click',function(){goTo(current+1);});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft')goTo(current-1);
+      if(e.key==='ArrowRight')goTo(current+1);
+    });
+
+    function onDragStart(x){isDragging=true;startX=x;dragDelta=0;clearTimeout(autoTimer);track.classList.remove('snapping');}
+    function onDragMove(x){
+      if(!isDragging)return;
+      dragDelta=x-startX;
+      track.style.transform='translateX('+(-getOffset(current)+dragDelta)+'px)';
+    }
+    function onDragEnd(){
+      if(!isDragging)return;
+      isDragging=false;
+      if(dragDelta<-60)snap(current+1,true);
+      else if(dragDelta>60)snap(current-1,true);
+      else snap(current,true);
+      startAuto();
+    }
+    track.addEventListener('mousedown',function(e){onDragStart(e.clientX);});
+    window.addEventListener('mousemove',function(e){onDragMove(e.clientX);},{passive:true});
+    window.addEventListener('mouseup',onDragEnd);
+    track.addEventListener('touchstart',function(e){onDragStart(e.touches[0].clientX);},{passive:true});
+    window.addEventListener('touchmove',function(e){onDragMove(e.touches[0].clientX);},{passive:true});
+    window.addEventListener('touchend',onDragEnd);
+
+    var sec=track.closest('.reviews-section');
+    sec.addEventListener('mouseenter',function(){clearTimeout(autoTimer);});
+    sec.addEventListener('mouseleave',function(){if(!isDragging)startAuto();});
+    window.addEventListener('resize',function(){snap(current,false);},{passive:true});
+  })();
+
+})();
+</script>
+</body>
+</html>
